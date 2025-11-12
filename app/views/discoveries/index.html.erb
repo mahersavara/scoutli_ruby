@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Discoveries" %>
+
+<h1>Discoveries</h1>
+
+<div id="discoveries">
+  <% @discoveries.each do |discovery| %>
+    <%= render discovery %>
+    <p>
+      <%= link_to "Show this discovery", discovery %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New discovery", new_discovery_path %>
