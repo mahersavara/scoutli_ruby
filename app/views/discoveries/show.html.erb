@@ -2,9 +2,68 @@
 
 <%= render @discovery %>
 
+<p>
+  <strong>Tags:</strong>
+  <%= @discovery.tag_list.join(", ") %>
+</p>
+
+<% if @discovery.latitude.present? && @discovery.longitude.present? %>
+  <div id="map" style="height: 400px; margin-top: 1rem;"
+       data-controller="map"
+       data-map-latitude-value="<%= @discovery.latitude %>"
+       data-map-longitude-value="<%= @discovery.longitude %>">
+  </div><% end %>
+
+<hr>
+<div>
+  <strong>Average Rating:</strong>
+  <% if @discovery.ratings.any? %>
+    <%= @discovery.ratings.average(:value).round(2) %> / 5
+  <% else %>
+    No ratings yet.
+  <% end %>
+</div>
+
+<% if user_signed_in? %>
+  <div>
+    <strong>Your Rating:</strong>
+    <%= form_with(url: discovery_ratings_path(@discovery), method: :post) do |form| %>
+      <% (1..5).each do |star| %>
+        <%= form.submit star, name: "rating[value]" %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>
+<hr>
+
 <div>
   <%= link_to "Edit this discovery", edit_discovery_path(@discovery) %> |
   <%= link_to "Back to discoveries", discoveries_path %>
 
-  <%= button_to "Destroy this discovery", @discovery, method: :delete %>
+  <%= button_to "Destroy this discovery", @discovery, method: :delete, data: { turbo_confirm: 'Are you sure?' } %>
 </div>
+
+<hr>
+
+<h2>Comments</h2>
+<div id="comments">
+  <% @discovery.comments.each do |comment| %>
+    <p>
+      <strong><%= comment.user.email %>:</strong>
+      <%= comment.body %>
+    </p>
+  <% end %>
+</div>
+
+<% if user_signed_in? %>
+  <h3>Add a comment:</h3>
+  <%= form_with(model: [@discovery, @discovery.comments.build]) do |form| %>
+    <p>
+      <%= form.label :body %><br>
+      <%= form.text_area :body %>
+    </p>
+    <p>
+      <%= form.submit %>
+    </p>
+  <% end %>
+<% end %>

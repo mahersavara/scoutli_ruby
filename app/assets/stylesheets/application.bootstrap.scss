@@ -1,0 +1,113 @@
+// Import Bootstrap functions and variables
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+
+// --- Custom vintage theme variables ---
+$primary: #6a5a4b; // A softer, more aged brown
+$secondary: #8B4513; // Saddle Brown
+$light: #fdf6e3; // A warmer, solarized-like light background
+$dark: #584e44; // A dark, desaturated brown for text
+$font-family-sans-serif: 'Lora', serif;
+$headings-font-family: 'Merriweather', serif;
+$border-color: #d2b48c; // Tan
+$card-bg: #fffaf0; // Floral White
+
+// Import the rest of Bootstrap
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons";
+
+// --- Global Vintage Styles ---
+body {
+  background-color: $light;
+  // Add a subtle vignette effect to look like old paper
+  background-image: radial-gradient(circle, darken($light, 2%), darken($light, 5%));
+  color: $dark;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $headings-font-family;
+  // Add a subtle shadow to make text look slightly impressed
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.btn-primary {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  &:hover {
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+}
+
+// --- Layout Styles ---
+.sidebar {
+  background-color: rgba(0,0,0,0.02);
+  padding: 2rem;
+  border-right: 1px solid $border-color;
+  // Ensure sidebar stacks on mobile
+  @media (max-width: 767.98px) {
+    border-right: none;
+    border-bottom: 1px solid $border-color;
+    margin-bottom: 2rem;
+  }
+}
+
+.map-container {
+  border: 1px solid $border-color;
+  padding: 5px;
+  background-color: $card-bg;
+  border-radius: 4px;
+  // Inset shadow to make the map look embedded
+  box-shadow: inset 0 0 10px rgba($dark, 0.2);
+}
+
+// --- Discovery Card with Dog-ear Effect ---
+.discovery-card {
+  background-color: $card-bg;
+  border: 1px solid $border-color;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative; // Needed for the dog-ear
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba($dark, 0.15);
+  }
+
+  .card-title a {
+    text-decoration: none;
+    color: $dark;
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  .badge {
+    background-color: $secondary !important;
+  }
+
+  // The dog-ear effect
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    border-width: 0 20px 20px 0; // Creates the triangle
+    border-style: solid;
+    border-color: transparent $light transparent transparent; // Folds from the page background
+    transition: border-color 0.2s;
+  }
+  &:hover::before {
+    border-color: transparent darken($light, 10%) transparent transparent;
+  }
+}
+
+.new-discovery-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  line-height: 1.5;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}

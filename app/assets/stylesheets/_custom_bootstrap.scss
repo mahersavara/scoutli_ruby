@@ -1,0 +1,16 @@
+// Custom Bootstrap variables for vintage theme
+// Override Bootstrap's default variables here
+
+// Colors
+$primary: #556b2f; // Dark Olive Green (our accent color)
+$secondary: #d2b48c; // Tan (our border color)
+$light: #faf0e6; // Linen (our background color)
+$dark: #5d4037; // Brown (our text color)
+
+// Fonts
+$font-family-sans-serif: 'Lora', serif;
+$headings-font-family: 'Merriweather', serif;
+
+// Import Bootstrap and then our custom styles
+@import 'bootstrap/scss/bootstrap';
+@import 'tufte_styles';

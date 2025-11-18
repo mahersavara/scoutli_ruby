@@ -66,3 +66,11 @@ group :test do
 end
 
 gem "devise", "~> 4.9"
+
+gem "cancancan", "~> 3.6"
+
+gem "acts-as-taggable-on", "~> 13.0"
+
+gem "geocoder", "~> 1.8"
+
+gem "cssbundling-rails", "~> 1.4"

@@ -1,0 +1,56 @@
+/* Tufte-inspired styles */
+
+body {
+  /* Background and text color are now handled by Bootstrap variables */
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  /* Font is now handled by Bootstrap variables */
+  /* Color is now handled by Bootstrap variables */
+}
+
+a {
+  /* Color is now handled by Bootstrap variables */
+  text-decoration: none;
+  border-bottom: 1px dotted var(--accent-color); /* Use custom property for consistency */
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: var(--text-color); /* Use custom property for consistency */
+}
+
+button, input[type="submit"] {
+  /* Colors and fonts are now handled by Bootstrap variables */
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.3s;
+}
+
+button:hover, input[type="submit"]:hover {
+  background-color: #6B8E23; /* Olive Drab - specific hover color */
+}
+
+input[type="text"], input[type="email"], input[type="password"], textarea {
+  border: 1px solid var(--border-color); /* Use custom property for consistency */
+  padding: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #fffaf0; /* Floral White */
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-color); /* Use custom property for consistency */
+  margin: 2rem 0;
+}
+
+/* Simple container - now using Bootstrap's container */
+/* .container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+} */

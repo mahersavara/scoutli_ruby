@@ -1,6 +1,11 @@
 Rails.application.routes.draw do
+  resources :ratings
   devise_for :users
-  resources :discoveries
+  root "discoveries#index"
+  resources :discoveries do
+    resources :comments, only: [:create, :update, :destroy]
+    resources :ratings, only: [:create]
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

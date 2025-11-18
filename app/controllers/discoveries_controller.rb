@@ -1,9 +1,21 @@
 class DiscoveriesController < ApplicationController
-  before_action :set_discovery, only: %i[ show edit update destroy ]
+  load_and_authorize_resource
+  before_action :authenticate_user!, except: [:index, :show]
 
   # GET /discoveries or /discoveries.json
   def index
-    @discoveries = Discovery.all
+    if params[:latitude].present? && params[:longitude].present?
+      radius = params[:radius].present? ? params[:radius].to_i : 5
+      @discoveries = Discovery.near([params[:latitude], params[:longitude]], radius, units: :km)
+      # Fallback to all if no results are found
+      @discoveries = Discovery.all if @discoveries.empty?
+    else
+      @discoveries = Discovery.all
+    end
+
+    if params[:tag].present?
+      @discoveries = @discoveries.tagged_with(params[:tag])
+    end
   end
 
   # GET /discoveries/1 or /discoveries/1.json
@@ -22,6 +34,7 @@ class DiscoveriesController < ApplicationController
   # POST /discoveries or /discoveries.json
   def create
     @discovery = Discovery.new(discovery_params)
+    @discovery.user = current_user
 
     respond_to do |format|
       if @discovery.save
@@ -65,6 +78,6 @@ class DiscoveriesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def discovery_params
-      params.expect(discovery: [ :name, :description, :street_address, :district, :city, :country, :latitude, :longitude, :user_id ])
+      params.require(:discovery).permit(:name, :description, :street_address, :district, :city, :country, :latitude, :longitude, :tag_list)
     end
 end

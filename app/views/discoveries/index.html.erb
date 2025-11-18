@@ -4,13 +4,79 @@
 
 <h1>Discoveries</h1>
 
-<div id="discoveries">
-  <% @discoveries.each do |discovery| %>
-    <%= render discovery %>
-    <p>
-      <%= link_to "Show this discovery", discovery %>
-    </p>
-  <% end %>
+<div class="container-fluid vintage-container">
+  <div class="row">
+    <!-- Sidebar for Filters -->
+    <div class="col-md-3 sidebar">
+      <h4 class="mb-4">Filters</h4>
+      <div class="filter-group mb-4">
+        <h5>Find by Location</h5>
+        <div data-controller="location-search">
+          <div class="mb-2">
+            <label for="radius" class="form-label">Radius:</label>
+            <select data-location-search-target="radius" class="form-select">
+              <option value="1">1 km</option>
+              <option value="5" selected>5 km</option>
+              <option value="10">10 km</option>
+              <option value="25">25 km</option>
+            </select>
+          </div>
+          <button data-action="click->location-search#findNearMe" class="btn btn-primary w-100">Find Near Me</button>
+        </div>
+      </div>
+      <hr>
+      <div class="filter-group">
+        <h5>Find by Tag</h5>
+        <%# Add tag search form here later %>
+        <p class="text-muted">Tag search coming soon...</p>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-9 main-content">
+      <div class="map-container shadow-sm mb-4">
+        <div id="map" style="height: 400px;"></div>
+      </div>
+
+      <div id="discoveries" class="row">
+        <% @discoveries.each do |discovery| %>
+          <div class="col-md-6 col-lg-4 mb-4">
+            <%= render partial: "discoveries/discovery_card", locals: { discovery: discovery } %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
 </div>
 
-<%= link_to "New discovery", new_discovery_path %>
+<%= link_to "New discovery", new_discovery_path, class: 'btn btn-success new-discovery-btn' %>
+
+<script>
+  document.addEventListener("turbo:load", function() {
+    const mapElement = document.getElementById("map");
+    if (!mapElement) return;
+
+    const discoveriesData = <%= @discoveries.to_json(only: [:name, :latitude, :longitude, :description]).html_safe %>;
+
+    const map = L.map('map');
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+    const markers = [];
+    if (discoveriesData && discoveriesData.length > 0) {
+      discoveriesData.forEach(discovery => {
+        if (discovery.latitude && discovery.longitude) {
+          const marker = L.marker([discovery.latitude, discovery.longitude])
+            .bindPopup(`<b>${discovery.name}</b>`);
+          markers.push(marker);
+        }
+      });
+    }
+
+    if (markers.length > 0) {
+      const group = L.featureGroup(markers).addTo(map);
+      map.fitBounds(group.getBounds(), { padding: [50, 50] });
+    } else {
+      map.setView([21.02, 105.85], 5); // Default view if no markers
+    }
+  });
+</script>
