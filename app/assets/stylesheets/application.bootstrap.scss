@@ -99,6 +99,65 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+// ... (previous custom styles)
+
+// --- Navbar Styles ---
+.main-navbar {
+  background-color: $dark !important; // Use our vintage dark color
+  border-bottom: 2px solid $secondary;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+
+  .navbar-brand {
+    font-family: $headings-font-family;
+    font-size: 1.5rem;
+  }
+
+  .nav-link {
+    font-family: $font-family-sans-serif;
+    font-weight: bold;
+    color: $light;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .navbar-text {
+    color: rgba(255,255,255,0.7);
+  }
+}
+
+// ... (previous navbar styles)
+
+// --- Footer Styles ---
+.footer {
+  background-color: $dark !important;
+  border-top: 2px solid $secondary;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+
+  .text-muted {
+    color: rgba(255, 255, 255, 0.6) !important;
+  }
+}
+
+// ... (previous footer styles)
+
+// --- Form Styles ---
+.form-container {
+  background-color: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba($dark, 0.1);
+}
+
+.form-control:focus {
+  border-color: $primary;
+  box-shadow: 0 0 0 0.25rem rgba($primary, 0.25);
+}
+
 .new-discovery-btn {
   position: fixed;
   bottom: 20px;
@@ -107,7 +166,10 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 50%;
   width: 60px;
   height: 60px;
-  font-size: 24px;
-  line-height: 1.5;
+  font-size: 28px; // Slightly larger icon
   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  // Flexbox to center the icon
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

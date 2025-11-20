@@ -49,7 +49,10 @@
   </div>
 </div>
 
-<%= link_to "New discovery", new_discovery_path, class: 'btn btn-success new-discovery-btn' %>
+<%= link_to new_discovery_path, class: 'btn btn-primary new-discovery-btn', title: 'New Discovery' do %>
+  <i class="bi bi-plus-lg"></i>
+<% end %>
+
 
 <script>
   document.addEventListener("turbo:load", function() {

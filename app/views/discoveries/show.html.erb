@@ -1,69 +1,92 @@
-<p style="color: green"><%= notice %></p>
+<div class="row">
+  <!-- Main Content Column -->
+  <div class="col-lg-8">
+    <div class="card discovery-details-card mb-4">
+      <div class="card-body">
+        <h1 class="card-title"><%= @discovery.name %></h1>
+        <p class="card-subtitle mb-2 text-muted">
+          <i class="bi bi-geo-alt-fill"></i> <%= @discovery.city %>, <%= @discovery.country %>
+        </p>
+        <p class="card-text mt-4"><%= @discovery.description %></p>
+      </div>
+    </div>
 
-<%= render @discovery %>
-
-<p>
-  <strong>Tags:</strong>
-  <%= @discovery.tag_list.join(", ") %>
-</p>
-
-<% if @discovery.latitude.present? && @discovery.longitude.present? %>
-  <div id="map" style="height: 400px; margin-top: 1rem;"
-       data-controller="map"
-       data-map-latitude-value="<%= @discovery.latitude %>"
-       data-map-longitude-value="<%= @discovery.longitude %>">
-  </div><% end %>
-
-<hr>
-<div>
-  <strong>Average Rating:</strong>
-  <% if @discovery.ratings.any? %>
-    <%= @discovery.ratings.average(:value).round(2) %> / 5
-  <% else %>
-    No ratings yet.
-  <% end %>
-</div>
-
-<% if user_signed_in? %>
-  <div>
-    <strong>Your Rating:</strong>
-    <%= form_with(url: discovery_ratings_path(@discovery), method: :post) do |form| %>
-      <% (1..5).each do |star| %>
-        <%= form.submit star, name: "rating[value]" %>
-      <% end %>
+    <% if @discovery.latitude.present? && @discovery.longitude.present? %>
+      <div class="map-container shadow-sm">
+        <div id="map" style="height: 450px;"
+             data-controller="map"
+             data-map-latitude-value="<%= @discovery.latitude %>"
+             data-map-longitude-value="<%= @discovery.longitude %>">
+        </div>
+      </div>
     <% end %>
   </div>
-<% end %>
-<hr>
 
-<div>
-  <%= link_to "Edit this discovery", edit_discovery_path(@discovery) %> |
-  <%= link_to "Back to discoveries", discoveries_path %>
+  <!-- Sidebar Column -->
+  <div class="col-lg-4">
+    <div class="card mb-4">
+      <div class="card-header">Details</div>
+      <div class="card-body">
+        <p><strong>Posted by:</strong> <%= @discovery.user.email %></p>
+        <p><strong>Address:</strong> <%= @discovery.full_address %></p>
+        <div>
+          <strong>Tags:</strong>
+          <% @discovery.tags.each do |tag| %>
+            <a href="<%= discoveries_path(tag: tag.name) %>" class="badge bg-secondary text-decoration-none"><%= tag.name %></a>
+          <% end %>
+        </div>
+      </div>
+    </div>
 
-  <%= button_to "Destroy this discovery", @discovery, method: :delete, data: { turbo_confirm: 'Are you sure?' } %>
+    <div class="card mb-4">
+      <div class="card-header">Rate this Discovery</div>
+      <div class="card-body">
+        <% if @discovery.ratings.any? %>
+          <p>Average Rating: <strong><%= '%.1f' % @discovery.ratings.average(:score) %> / 5.0</strong></p>
+        <% else %>
+          <p class="text-muted">No ratings yet.</p>
+        <% end %>
+        <% if user_signed_in? %>
+          <%= form_with model: [@discovery, Rating.find_or_initialize_by(user: current_user)], class: "mt-2" do |form| %>
+            <div class="input-group">
+              <%= form.select :score, options_for_select((1..5).to_a, form.object.score), {}, class: "form-select" %>
+              <%= form.submit "Rate", class: "btn btn-primary" %>
+            </div>
+          <% end %>
+        <% else %>
+          <p class="text-muted small mt-2">Please log in to rate.</p>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Comments</div>
+      <div class="card-body">
+        <div class="comments-section mb-3" style="max-height: 300px; overflow-y: auto;">
+          <% if @discovery.comments.any? %>
+            <% @discovery.comments.each do |comment| %>
+              <div class="mb-2">
+                <strong><%= comment.user.email %>:</strong>
+                <p class="mb-0"><%= comment.content %></p>
+              </div>
+            <% end %>
+          <% else %>
+            <p class="text-muted">No comments yet.</p>
+          <% end %>
+        </div>
+        <% if user_signed_in? %>
+          <%= form_with model: [@discovery, Comment.new] do |form| %>
+            <div class="mb-2">
+              <%= form.text_area :content, placeholder: "Add a comment...", class: "form-control", rows: 2 %>
+            </div>
+            <%= form.submit "Submit Comment", class: "btn btn-primary w-100" %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+    
+    <div class="mt-4">
+      <%= link_to "Back to Discoveries", discoveries_path, class: "btn btn-outline-secondary" %>
+    </div>
+  </div>
 </div>
-
-<hr>
-
-<h2>Comments</h2>
-<div id="comments">
-  <% @discovery.comments.each do |comment| %>
-    <p>
-      <strong><%= comment.user.email %>:</strong>
-      <%= comment.body %>
-    </p>
-  <% end %>
-</div>
-
-<% if user_signed_in? %>
-  <h3>Add a comment:</h3>
-  <%= form_with(model: [@discovery, @discovery.comments.build]) do |form| %>
-    <p>
-      <%= form.label :body %><br>
-      <%= form.text_area :body %>
-    </p>
-    <p>
-      <%= form.submit %>
-    </p>
-  <% end %>
-<% end %>
